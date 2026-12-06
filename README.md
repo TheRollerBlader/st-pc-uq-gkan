@@ -207,9 +207,16 @@ python -m stpcuq_gkan --steps 40
 Python 3.10–3.12 is the range to use. PyTorch does not currently publish wheels for 3.15.
 
 ```bash
-pytest
+pytest -v
+ruff check .
+mypy stpcuq_gkan
 python scripts/make_figures.py
 ```
+
+The live ingestion and spatial hazard modules extend the synthetic demo with typed contracts and SVG diagnostics:
+- `stpcuq_gkan/noaa_ingester.py` & `stpcuq_gkan/swpc_heatmap_pipeline.py`: Live NOAA SWPC solar wind / Kp ingestion (`build_swpc_heatmap_feed`) with UTC epoch parsing and anomaly checks.
+- `stpcuq_gkan/dashboard_schema.py` & `stpcuq_gkan/spatial_heatmap.py`: Dataclass heatmap grid contracts (`GeomagneticHeatmapGrid`) and spherical IDW spatial interpolation with epistemic conformal widening.
+- `stpcuq_gkan/viz_conformal.py` & `stpcuq_gkan/viz_heatmap.py`: Standalone SVG renderers for conformal forecast bands and 2D spatial geomagnetic hazard surfaces.
 
 Expected solar-wind columns, once a real archive is attached, are `bx`, `by`, `bz` (nT), bulk speed (km/s), and proton density. Node features are geographic position, a dipole geomagnetic latitude, magnetic local time, a simple solar-zenith cosine, and the latest local magnetic vector. `stpcuq_gkan/data.py` documents that tensor contract.
 
