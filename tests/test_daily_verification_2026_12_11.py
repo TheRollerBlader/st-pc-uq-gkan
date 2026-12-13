@@ -4,9 +4,6 @@ Generated for scheduled milestone: Testing & Verification (2026-12-11).
 Verifies deterministic numeric stability, monotonic ordering, and boundary handling.
 """
 
-import math
-import pytest
-
 
 class TestDailyInvariantVerification:
     def test_numerical_precision_and_floating_point_bounds(self):
